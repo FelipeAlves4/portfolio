@@ -7,19 +7,23 @@ Portfólio comercial construído com Astro 5, TypeScript e Tailwind CSS, focado 
 ```bash
 npm ci
 npm run dev
+npm test            # dados e regras de animação
 npm run build
+npm run test:build  # confere o HTML gerado em dist/
 npm run preview
 ```
 
 ## Como o conteúdo está organizado
 
-- `src/components/Hero.astro`: proposta principal e prévias reais de projetos.
-- `src/sections/SocialProof.astro`: avaliação pública de **um** serviço concluído no 99Freelas, atribuída ao serviço correto (planilha).
-- `src/sections/Services.astro`: dois caminhos (sites e sistemas).
-- `src/data/projects.ts`: dados, tipo, resultados demonstráveis e links de cada case.
-- `src/components/VerticePreview.astro`: capa editorial da loja conceito VÉRTICE, com fotografia própria copiada do repositório do projeto (não é screenshot da interface).
-- `src/pages/projetos/[slug].astro`: desafio, solução, evidência e tecnologias do projeto.
-- `src/styles/global.css`: base e estilos da V4.
+- `src/data/projects.ts`: textos, links, nível (`principal` ou `outro`) e cores de cada projeto. Os principais aparecem na ordem da lista.
+- `src/data/projectImages.ts` e `src/assets/projects/`: capturas, otimizadas pelo Astro no build.
+- `src/components/home/`: abertura, vitrine dos projetos principais e lista dos outros trabalhos.
+- `src/sections/`: avaliação, serviços, processo, sobre e dúvidas.
+- `src/scripts/motion/`: animações com GSAP. Seções fixas só em telas a partir de 1024 × 700.
+- `src/scripts/hero3d/`: abertura 3D com Three.js, carregada só no computador. Sem ela, fica a composição parada.
+- `src/styles/`: cores, letras e base.
+
+Com "reduzir movimento" ligado no sistema, não há animação de rolagem nem 3D.
 
 ## Fotos e privacidade
 
