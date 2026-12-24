@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 
 const page = (path = 'index.html') => readFileSync(`dist/${path}`, 'utf8');
 
@@ -43,4 +43,13 @@ test('links de contato', () => {
   assert.ok(links.length >= 3);
   for (const link of links) assert.match(link, /^https:\/\/wa\.me\/5514996954298\?text=/);
   assert.match(page(), /regras da plataforma/);
+});
+
+test('three só sob demanda', () => {
+  const chunks = readdirSync('dist/_astro').filter((file) => file.endsWith('.js'));
+  const three = chunks.filter((file) => readFileSync(`dist/_astro/${file}`, 'utf8').includes('WebGLRenderer'));
+  assert.ok(three.length >= 1, 'o pacote do three deveria existir');
+  for (const path of ['index.html', 'projetos/psigestao/index.html']) {
+    for (const file of three) assert.ok(!page(path).includes(file), `${path} carrega ${file}`);
+  }
 });

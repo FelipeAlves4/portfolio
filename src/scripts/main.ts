@@ -82,3 +82,6 @@ if (sectionMap.length > 0) {
 import { initMotion } from './motion';
 
 initMotion();
+import { initHero3D } from './hero3d';
+
+initHero3D();
