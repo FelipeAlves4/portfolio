@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { motionMode } from '../src/scripts/motion/mode.ts';
 import { shouldRun3D } from '../src/scripts/hero3d/gate.ts';
+import { screenCorners } from '../src/scripts/hero3d/layout.ts';
 
 for (const [width, height, reducedMotion, expected] of [
   [1440, 900, true, 'none'],
@@ -26,3 +27,8 @@ for (const [name, change] of [
 ] as const) {
   test(`3D desliga: ${name}`, () => assert.equal(shouldRun3D({ ...ok, ...change }), false));
 }
+
+test('telas 3D cabem inteiras no palco', () => {
+  const overflow = Math.max(...screenCorners().map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
+  assert.ok(overflow <= 1, `passa ${overflow.toFixed(2)} da borda`);
+});

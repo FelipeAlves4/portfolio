@@ -71,3 +71,16 @@ test('case usa a cor do projeto', () => {
 test('case sem captura avisa', () => {
   assert.match(page('projetos/observamarilia/index.html'), /Captura em preparação/);
 });
+
+test('abertura mostra a tela real da VÉRTICE, não a foto da campanha', () => {
+  const tag = (page().match(/<img [^>]*>/g) ?? []).find((img) => img.includes('hero-screen') && img.includes('VÉRTICE'))!;
+  assert.match(tag, / src="\/_astro\/vertice-loja\./);
+});
+
+test('imagem de compartilhamento leve', () => {
+  for (const path of ['index.html', ...readdirSync('dist/projetos').map((slug) => `projetos/${slug}/index.html`)]) {
+    const url = new URL(page(path).match(/property="og:image" content="([^"]+)"/)![1]);
+    assert.match(url.pathname, /\.jpe?g$/, path);
+    assert.ok(statSync(`dist${url.pathname}`).size <= 300 * 1024, `${path} ${url.pathname}`);
+  }
+});

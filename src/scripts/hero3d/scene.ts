@@ -2,10 +2,8 @@ import {
   Group, LinearFilter, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, SRGBColorSpace, TextureLoader, WebGLRenderer,
 } from 'three';
+import { CAMERA_Z, FLOAT, FOV, LAYOUT, SCREEN_RATIO, SCREEN_WIDTH, TILT } from './layout';
 
-const SCREEN_RATIO = 16 / 9.4;
-// x, y, z de cada tela, da primeira (fundo, em cima) à última (frente, embaixo).
-const LAYOUT = [[-0.7, 1.7, -0.9], [0.65, 0.6, -0.3], [-0.65, -0.6, 0.3], [0.7, -1.7, 0.9]];
 
 /** Monta as telas flutuando no palco e devolve a função que desfaz tudo. */
 export function mountHeroScene(stage: HTMLElement, textureUrls: string[]): () => void {
@@ -16,12 +14,12 @@ export function mountHeroScene(stage: HTMLElement, textureUrls: string[]): () =>
   stage.append(canvas);
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(35, 1, 0.1, 50);
-  camera.position.z = 9;
+  const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
+  camera.position.z = CAMERA_Z;
   const group = new Group();
   scene.add(group);
 
-  const geometry = new PlaneGeometry(3.2, 3.2 / SCREEN_RATIO);
+  const geometry = new PlaneGeometry(SCREEN_WIDTH, SCREEN_WIDTH / SCREEN_RATIO);
   const loader = new TextureLoader();
   const disposables: { dispose(): void }[] = [geometry];
   let frame = 0;
@@ -40,10 +38,10 @@ export function mountHeroScene(stage: HTMLElement, textureUrls: string[]): () =>
 
   const render = (time: number) => {
     group.children.forEach((screen, i) => {
-      screen.position.y = LAYOUT[i][1] + Math.sin(time / 1400 + i * 1.7) * 0.07;
+      screen.position.y = LAYOUT[i][1] + Math.sin(time / 1400 + i * 1.7) * FLOAT;
     });
-    group.rotation.y += (-0.28 + pointerX * 0.18 - group.rotation.y) * 0.05;
-    group.rotation.x += (0.08 + pointerY * 0.1 - group.rotation.x) * 0.05;
+    group.rotation.y += (TILT.y + pointerX * TILT.pointerY - group.rotation.y) * 0.05;
+    group.rotation.x += (TILT.x + pointerY * TILT.pointerX - group.rotation.x) * 0.05;
     renderer.render(scene, camera);
     stage.classList.add('has-3d');
   };

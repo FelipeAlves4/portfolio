@@ -8,7 +8,7 @@ import VerticePreview from '../../components/VerticePreview.astro';
 export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props as { project: Project };
 const image = projectImages[project.slug];
-const share = await getImage({ src: image ?? projectImages.psigestao!, width: 1200, format: 'png' });
+const share = await getImage({ src: image ?? projectImages.psigestao!, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
 const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent(`Olá, Felipe! Vi o case ${project.name} e gostaria de conversar sobre um projeto semelhante.`);
 const commercialCopy = project.segment === 'sites' ? 'Também precisa de um site que apresente bem sua empresa e facilite o contato com clientes? Vamos conversar sobre o objetivo e o escopo.' : 'Precisa de um sistema com funcionalidades e regras próprias para seu negócio? Vamos conversar sobre a necessidade.';
 ---

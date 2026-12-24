@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; theme?: { bg: string; accent: string }; }
 const { title = 'Felipe Alves | Desenvolvedor Full Stack e Freelancer', description = 'Sites profissionais e sistemas web sob medida, do planejamento à publicação. Conheça os projetos de Felipe Alves, desenvolvedor Full Stack.', image, noindex = false, theme } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image ?? (await getImage({ src: psigestao, width: 1200, format: 'png' })).src, Astro.site);
+const imageUrl = new URL(image ?? (await getImage({ src: psigestao, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' })).src, Astro.site);
 const personSchema = { '@context': 'https://schema.org', '@type': 'Person', name: 'Felipe Alves', jobTitle: 'Desenvolvedor Full Stack', url: Astro.site?.toString(), sameAs: ['https://github.com/FelipeAlves4', 'https://www.linkedin.com/in/felipealves-py', 'https://www.instagram.com/dev.felipinho/'], address: { '@type': 'PostalAddress', addressLocality: 'Marília', addressRegion: 'SP', addressCountry: 'BR' } };
 ---
 <!doctype html>

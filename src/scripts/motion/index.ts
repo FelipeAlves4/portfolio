@@ -54,7 +54,7 @@ export function initMotion(): void {
     });
 
     gsap.utils.toArray<HTMLElement>('[data-enter]').forEach((element) => {
-      gsap.from(element, { y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 90%', once: true } });
+      gsap.from(element, { y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: element, start: 'top 90%', once: true } });
     });
 
     ScrollTrigger.sort();

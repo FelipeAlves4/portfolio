@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { ArrowDownRight, MessageCircle } from 'lucide-astro';
 import { mainProjects } from '../../data/projects';
 import { projectImages } from '../../data/projectImages';
+import verticeStore from '../../assets/projects/vertice-loja.png';
 const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent('Olá, Felipe! Conheci seu portfólio e gostaria de conversar sobre um projeto.');
 ---
 <section id="inicio" class="hero">
@@ -19,7 +20,7 @@ const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent('Olá,
     <div class="hero-stage" data-hero-stage>
       <div class="hero-fallback" data-hero-fallback>
         {mainProjects.map((project, index) => (
-          <Image class="hero-screen" style={`--i:${index}`} src={projectImages[project.slug]!} alt={`Tela do projeto ${project.name}`} widths={[320, 520]} sizes="(min-width: 900px) 340px, 60vw" loading="eager" fetchpriority={index === 0 ? 'high' : 'auto'} />
+          <Image class="hero-screen" style={`--i:${index}`} src={project.slug === 'vertice' ? verticeStore : projectImages[project.slug]!} alt={`Tela do projeto ${project.name}`} widths={[320, 520]} sizes="(min-width: 900px) 340px, 60vw" loading="eager" fetchpriority={index === 0 ? 'high' : 'auto'} />
         ))}
       </div>
     </div>
