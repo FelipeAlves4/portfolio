@@ -92,3 +92,11 @@ test('a galeria não usa a classe "ring", que o Tailwind desenha como moldura', 
   const tag = page().match(/<div[^>]*data-ring(?![-\w])[^>]*>/)![0];
   assert.doesNotMatch(tag, /class="(?:[^"]*\s)?ring(?:\s[^"]*)?"/);
 });
+
+test('o título da abertura anima pelo CSS, sem o script escondê-lo depois de pintado', () => {
+  const read = (ext: string) => readdirSync('dist/_astro').filter((name) => name.endsWith(ext)).map((name) => readFileSync(`dist/_astro/${name}`, 'utf8')).join('\n');
+  assert.ok(!read('.js').includes('data-hero-title'), 'o script ainda mexe no título');
+  const css = read('.css') + page();
+  assert.match(css, /@keyframes hero-title-rise/);
+  assert.match(css, /prefers-reduced-motion:\s*no-preference\)\{[^}]*\[data-hero-title\][^{]*\{animation:/);
+});

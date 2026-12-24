@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { motionMode, PINNED_MIN_HEIGHT, PINNED_MIN_WIDTH } from './mode';
 
 /** A vitrine que cruza o meio da tela empresta a cor dela à página. Vale em todos os modos. */
@@ -25,20 +24,13 @@ function followProjectColors() {
 
 export function initMotion(): void {
   followProjectColors();
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
 
   const size = `(min-width: ${PINNED_MIN_WIDTH}px) and (min-height: ${PINNED_MIN_HEIGHT}px)`;
   // matchMedia desfaz tudo e recria quando a tela ou a preferência mudam.
   gsap.matchMedia().add({ any: '(min-width: 1px)', large: size, reduced: '(prefers-reduced-motion: reduce)' }, (context) => {
     const mode = motionMode({ width: window.innerWidth, height: window.innerHeight, reducedMotion: context.conditions!.reduced });
     if (mode === 'none') return;
-
-    let title: SplitText | undefined;
-    document.fonts.ready.then(() => context.add(() => {
-      if (window.scrollY > 100) return;
-      title = SplitText.create('[data-hero-title]', { type: 'lines', mask: 'lines' });
-      gsap.from(title.lines, { yPercent: 110, duration: 0.6, stagger: 0.08, ease: 'power3.out', onComplete: () => title?.revert() });
-    }));
 
     gsap.utils.toArray<HTMLElement>('[data-showcase]').forEach((item) => {
       const screen = item.querySelector('[data-showcase-screen]');
@@ -59,7 +51,6 @@ export function initMotion(): void {
 
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
-    return () => title?.revert();
   });
 
   // O navegador pula para a âncora antes de existirem os espaços das seções fixadas.
