@@ -1,23 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import Hero from '../components/home/Hero.astro';
+import Showcase from '../components/home/Showcase.astro';
+import OtherProjects from '../components/home/OtherProjects.astro';
 import SocialProof from '../sections/SocialProof.astro';
 import Services from '../sections/Services.astro';
-import Projects from '../sections/Projects.astro';
-import WhyMe from '../sections/WhyMe.astro';
 import Process from '../sections/Process.astro';
-import FAQ from '../sections/FAQ.astro';
 import About from '../sections/About.astro';
+import FAQ from '../sections/FAQ.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 ---
 <BaseLayout>
   <Hero />
+  <Showcase />
+  <OtherProjects />
   <SocialProof />
   <Services />
-  <Projects />
-  <WhyMe />
   <Process />
-  <FAQ />
   <About />
+  <FAQ />
   <ContactCTA />
 </BaseLayout>

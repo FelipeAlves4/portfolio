@@ -1,0 +1,18 @@
+---
+import ShowcaseItem from './ShowcaseItem.astro';
+import { mainProjects } from '../../data/projects';
+---
+<section id="projetos" class="showcase">
+  <div class="container showcase-heading" data-enter>
+    <p class="eyebrow">Portfólio selecionado</p>
+    <h2>Conheça o trabalho por trás das soluções.</h2>
+    <p>Cada case explica a necessidade, a solução desenvolvida e o que é possível avaliar no projeto. Sem promessas de resultados que não foram medidos.</p>
+  </div>
+  {mainProjects.map((project) => <ShowcaseItem project={project} />)}
+</section>
+
+<style>
+  .showcase { padding-top: 5rem; }
+  .showcase-heading { max-width: min(1180px, 100% - 3rem); }
+  .showcase-heading > * { max-width: 660px; }
+</style>

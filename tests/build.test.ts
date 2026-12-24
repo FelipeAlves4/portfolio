@@ -23,3 +23,24 @@ test('sem conteúdo escondido', () => {
 test('sem efeitos antigos', () => {
   assert.doesNotMatch(page(), /site-noise|data-cursor-glow/);
 });
+
+test('ordem das seções', () => {
+  const ids = [...page().matchAll(/<section[^>]* id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['inicio', 'projetos', 'outros', 'avaliacao', 'servicos', 'processo', 'sobre', 'duvidas', 'contato']);
+});
+
+test('quatro vitrines na ordem', () => {
+  const slugs = [...page().matchAll(/<article[^>]*data-showcase="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(slugs, ['psigestao', 'vertice', 'doria-cucina-italiana', 'cafe-caramello']);
+});
+
+test('outros listam 7', () => {
+  assert.equal(page().match(/data-other-project/g)?.length, 7);
+});
+
+test('links de contato', () => {
+  const links = [...page().matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 3);
+  for (const link of links) assert.match(link, /^https:\/\/wa\.me\/5514996954298\?text=/);
+  assert.match(page(), /regras da plataforma/);
+});

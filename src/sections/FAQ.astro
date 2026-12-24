@@ -2,8 +2,8 @@
 ---
 <section id="duvidas" class="section faq-section">
   <div class="container faq-grid">
-    <div class="section-heading section-heading-left"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de começarmos.</h2><p>Algumas respostas para facilitar sua decisão e a preparação do projeto.</p></div>
-    <div class="faq-items">
+    <div class="section-heading"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de começarmos.</h2><p>Algumas respostas para facilitar sua decisão e a preparação do projeto.</p></div>
+    <div data-enter>
       <details><summary>Você faz apenas sites ou também sistemas completos?</summary><p>Ambos. Posso desenvolver desde uma landing page até uma aplicação com frontend, backend, banco de dados, autenticação e integrações. O escopo depende da necessidade.</p></details>
       <details><summary>Como é definido o orçamento?</summary><p>Depois de entender funcionalidades, integrações, prazo e materiais disponíveis, preparo uma proposta com entregas e valores compatíveis com o escopo.</p></details>
       <details><summary>Consigo acompanhar o desenvolvimento?</summary><p>Sim. Definimos marcos de acompanhamento e validação para avaliar o que foi construído e alinhar eventuais ajustes.</p></details>
@@ -11,3 +11,12 @@
     </div>
   </div>
 </section>
+
+<style>
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4rem; align-items: start; }
+  details { border-top: 1px solid rgb(231 231 231 / .16); }
+  details:last-child { border-bottom: 1px solid rgb(231 231 231 / .16); }
+  summary { cursor: pointer; padding: 1.2rem 0; font-weight: 700; font-size: 1.05rem; }
+  details p { max-width: 60ch; }
+  @media (max-width: 720px) { .faq-grid { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

@@ -2,8 +2,8 @@
 import { ArrowUpRight, BookOpenText, GraduationCap, MapPin } from 'lucide-astro';
 ---
 <section id="sobre" class="section about-section">
-  <div class="container about-grid about-grid-v4">
-    <figure class="about-portrait-panel">
+  <div class="container about-grid">
+    <figure data-enter>
       <div class="about-portrait-image">
         <img src="/images/profile/felipe-real.webp"
           alt="Foto real de Felipe Alves, desenvolvedor Full Stack, usando óculos e camiseta preta"
@@ -29,3 +29,14 @@ import { ArrowUpRight, BookOpenText, GraduationCap, MapPin } from 'lucide-astro'
     </div>
   </div>
 </section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4rem; align-items: center; }
+  figure { margin: 0; }
+  img { width: 100%; max-width: 440px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1rem; }
+  .about-portrait-label { display: none; }
+  figcaption { display: grid; gap: .5rem; margin-top: 1rem; font-size: .9rem; color: var(--muted); }
+  figcaption span { display: flex; align-items: center; gap: .6rem; }
+  .about-conversation-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-weight: 700; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+</style>
