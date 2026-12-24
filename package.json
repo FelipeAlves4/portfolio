@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test tests/data.test.ts tests/logic.test.ts",
+    "test:build": "node --test tests/build.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",

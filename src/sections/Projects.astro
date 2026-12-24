@@ -1,10 +1,10 @@
 ---
 import FeaturedProject from '../components/FeaturedProject.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
-const featuredSystems = projects.filter((project) => project.featured && project.segment === 'sistemas');
-const featuredSites = projects.filter((project) => project.featured && project.segment === 'sites');
-const others = projects.filter((project) => !project.featured);
+import { mainProjects, otherProjects } from '../data/projects';
+const featuredSystems = mainProjects.filter((project) => project.segment === 'sistemas');
+const featuredSites = mainProjects.filter((project) => project.segment !== 'sistemas');
+const others = otherProjects;
 ---
 <section id="projetos" class="section projects-section">
   <div class="container">
