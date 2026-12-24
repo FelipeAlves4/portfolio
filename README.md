@@ -20,10 +20,10 @@ npm run preview
 - `src/components/home/`: abertura, vitrine dos projetos principais e lista dos outros trabalhos.
 - `src/sections/`: avaliação, serviços, processo, sobre e dúvidas.
 - `src/scripts/motion/`: animações com GSAP. Seções fixas só em telas a partir de 1024 × 700.
-- `src/scripts/hero3d/`: abertura 3D com Three.js, carregada só no computador. Sem ela, fica a composição parada.
+- `src/scripts/ring/`: galeria em círculo da abertura (GSAP Draggable). Gira ao arrastar; sem JavaScript fica parada.
 - `src/styles/`: cores, letras e base.
 
-Com "reduzir movimento" ligado no sistema, não há animação de rolagem nem 3D.
+Com "reduzir movimento" ligado no sistema, não há animação de rolagem, e a galeria gira só quando arrastada.
 
 ## Fotos e privacidade
 

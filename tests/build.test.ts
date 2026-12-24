@@ -46,15 +46,6 @@ test('links de contato', () => {
   assert.match(page(), /regras da plataforma/);
 });
 
-test('three só sob demanda', () => {
-  const chunks = readdirSync('dist/_astro').filter((file) => file.endsWith('.js'));
-  const three = chunks.filter((file) => readFileSync(`dist/_astro/${file}`, 'utf8').includes('WebGLRenderer'));
-  assert.ok(three.length >= 1, 'o pacote do three deveria existir');
-  for (const path of ['index.html', 'projetos/psigestao/index.html']) {
-    for (const file of three) assert.ok(!page(path).includes(file), `${path} carrega ${file}`);
-  }
-});
-
 test('11 páginas de case', () => {
   assert.equal(readdirSync('dist/projetos').length, 11);
 });
@@ -83,4 +74,21 @@ test('imagem de compartilhamento leve', () => {
     assert.match(url.pathname, /\.jpe?g$/, path);
     assert.ok(statSync(`dist${url.pathname}`).size <= 300 * 1024, `${path} ${url.pathname}`);
   }
+});
+
+test('galeria da abertura leva a 8 cases, os principais primeiro', () => {
+  const slugs = [...page().matchAll(/<a[^>]*data-ring-card[^>]*href="\/projetos\/([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(slugs.length, 8);
+  assert.deepEqual(slugs.slice(0, 4), mainProjects.map((p) => p.slug));
+});
+
+test('sem three no pacote', () => {
+  for (const file of readdirSync('dist/_astro').filter((name) => name.endsWith('.js'))) {
+    assert.ok(!readFileSync(`dist/_astro/${file}`, 'utf8').includes('WebGLRenderer'), file);
+  }
+});
+
+test('a galeria não usa a classe "ring", que o Tailwind desenha como moldura', () => {
+  const tag = page().match(/<div[^>]*data-ring(?![-\w])[^>]*>/)![0];
+  assert.doesNotMatch(tag, /class="(?:[^"]*\s)?ring(?:\s[^"]*)?"/);
 });

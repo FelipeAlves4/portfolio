@@ -102,3 +102,7 @@ Tamanhos, espaçamentos, curvas e duração das animações, o tom exato de cada
 
 - Uma foto sua em resolução maior daria mais presença à seção "Sobre".
 - Depoimentos de clientes reais, quando houver.
+
+## Mudança aprovada depois da primeira versão
+
+A abertura em 3D (Three.js) deu lugar a uma galeria em círculo com 8 telas, inspirada no "Circle Gallery" do React Bits Pro, que é pago. A versão do site foi escrita do zero com GSAP, sem React. Onde o texto acima fala em 3D ou Three.js, vale esta seção.
