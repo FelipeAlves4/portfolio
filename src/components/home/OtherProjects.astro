@@ -13,7 +13,7 @@ import { projectImages } from '../../data/projectImages';
         return (
           <li data-other-project data-enter>
             <a href={`/projetos/${project.slug}`}>
-              <span class="thumb">
+              <span class="thumb" style={`view-transition-name:tela-${project.slug}`}>
                 {image
                   ? <Image src={image} alt={`Captura do projeto ${project.name}`} widths={[240, 480]} sizes="240px" />
                   : <span class="pending">Captura em preparação</span>}

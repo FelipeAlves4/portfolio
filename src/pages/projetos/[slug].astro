@@ -12,7 +12,7 @@ const share = await getImage({ src: image ?? projectImages.psigestao!, width: 12
 const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent(`Olá, Felipe! Vi o case ${project.name} e gostaria de conversar sobre um projeto semelhante.`);
 const commercialCopy = project.segment === 'sites' ? 'Também precisa de um site que apresente bem sua empresa e facilite o contato com clientes? Vamos conversar sobre o objetivo e o escopo.' : 'Precisa de um sistema com funcionalidades e regras próprias para seu negócio? Vamos conversar sobre a necessidade.';
 ---
-<BaseLayout title={`${project.name} | Case de desenvolvimento - Felipe Alves`} description={project.shortDescription} image={share.src}>
+<BaseLayout title={`${project.name} | Case de desenvolvimento - Felipe Alves`} description={project.shortDescription} image={share.src} theme={project.theme}>
   <article class="case-page">
     <div class="container">
       <a class="back-link" href="/#projetos"><ArrowLeft size={17} /> Voltar aos projetos</a>
@@ -21,7 +21,7 @@ const commercialCopy = project.segment === 'sites' ? 'Também precisa de um site
         <p>{project.description}</p>
         {project.status && <span class="status-label">{project.status}</span>}
       </header>
-      <div class="case-visual">
+      <div class="case-visual" style={`view-transition-name:tela-${project.slug}`}>
         {project.slug === 'vertice' ? <VerticePreview /> : image ? <Image src={image} alt={`Captura da interface de ${project.name}`} widths={[640, 960, 1200]} sizes="(min-width: 1180px) 1180px, 92vw" loading="eager" /> : <div class="project-preview-pending case-preview-pending"><span>Captura em preparação</span><strong>{project.name}</strong></div>}
       </div>
       {project.slug === 'vertice' && <p class="case-editorial-note">Capa editorial do conceito visual da VÉRTICE. Veja a interface real e teste a loja pelo link abaixo.</p>}

@@ -88,6 +88,8 @@ p { color: var(--muted); margin-bottom: 1rem; }
 .not-found { min-height: 80vh; display: grid; place-content: center; text-align: center; padding: 7rem 1.5rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+@view-transition { navigation: auto; }
+
 @media (max-width: 720px) {
   .container { width: min(1180px, 100% - 2rem); }
   .section { padding: 4.5rem 0; }
@@ -106,5 +108,6 @@ p { color: var(--muted); margin-bottom: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

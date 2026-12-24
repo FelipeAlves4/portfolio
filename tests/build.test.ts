@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { mainProjects } from '../src/data/projects.ts';
 
 const page = (path = 'index.html') => readFileSync(`dist/${path}`, 'utf8');
 
@@ -52,4 +53,21 @@ test('three só sob demanda', () => {
   for (const path of ['index.html', 'projetos/psigestao/index.html']) {
     for (const file of three) assert.ok(!page(path).includes(file), `${path} carrega ${file}`);
   }
+});
+
+test('11 páginas de case', () => {
+  assert.equal(readdirSync('dist/projetos').length, 11);
+});
+
+test('case usa a cor do projeto', () => {
+  for (const { slug, theme } of mainProjects) {
+    const html = page(`projetos/${slug}/index.html`);
+    assert.match(html, new RegExp(`<body[^>]*style="--bg:${theme!.bg};--accent:${theme!.accent}`), slug);
+    assert.ok(html.includes(`view-transition-name:tela-${slug}`), slug);
+    assert.ok(page().includes(`view-transition-name:tela-${slug}`), slug);
+  }
+});
+
+test('case sem captura avisa', () => {
+  assert.match(page('projetos/observamarilia/index.html'), /Captura em preparação/);
 });
