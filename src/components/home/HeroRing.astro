@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { mainProjects, otherProjects } from '../../data/projects';
+import { projectImages } from '../../data/projectImages';
+import { CARD, ringPositions } from '../../scripts/ring/positions';
+import verticeStore from '../../assets/projects/vertice-loja.png';
+const items = [...mainProjects, ...otherProjects.filter((project) => projectImages[project.slug])].slice(0, 8);
+const positions = ringPositions(items.length, 0);
+---
+<div class="orbit-area">
+  <div class="orbit" data-ring style={`--card-width:${CARD.width}%`}>
+    {items.map((project, index) => (
+      <a class="ring-card" data-ring-card href={`/projetos/${project.slug}`} draggable="false" style={`left:${positions[index].x}%;top:${positions[index].y}%;z-index:${positions[index].z}`}>
+        <Image class="hero-screen" src={project.slug === 'vertice' ? verticeStore : projectImages[project.slug]!} alt={`Tela do projeto ${project.name}`} widths={[320, 520]} sizes="(min-width: 900px) 260px, 45vw" loading="eager" fetchpriority={index === 0 ? 'high' : 'auto'} draggable="false" />
+        <span>{project.name}</span>
+      </a>
+    ))}
+  </div>
+  <p class="ring-hint">Arraste para girar · clique para ver o case</p>
+</div>
+
+<style>
+  .orbit { position: relative; aspect-ratio: 1 / .92; touch-action: pan-y; cursor: grab; user-select: none; }
+  .orbit:active { cursor: grabbing; }
+  .ring-card { position: absolute; width: var(--card-width); translate: -50% -50%; text-decoration: none; }
+  .ring-card :global(img) { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: top; border-radius: .6rem; box-shadow: 0 18px 45px rgb(0 0 0 / .5); transition: scale .25s var(--ease-out); }
+  .ring-card span { position: absolute; left: .5rem; bottom: .5rem; padding: .15rem .6rem; border-radius: 999px; background: rgb(0 0 0 / .75); color: #fff; font-size: .74rem; font-weight: 700; opacity: 0; transition: opacity .2s ease; }
+  .ring-card:focus-visible { z-index: 300 !important; }
+  .ring-card:focus-visible span { opacity: 1; }
+  .ring-card:focus-visible :global(img) { scale: 1.08; }
+  @media (hover: hover) and (pointer: fine) {
+    .ring-card:hover :global(img) { scale: 1.08; }
+    .ring-card:hover span { opacity: 1; }
+  }
+  .ring-hint { text-align: center; font-size: .85rem; margin: .8rem 0 0; }
+</style>

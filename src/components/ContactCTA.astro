@@ -3,7 +3,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-astro';
 const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent('Olá, Felipe! Tenho uma ideia de projeto e gostaria de explicar o que preciso.');
 ---
 <section id="contato" class="contact-section">
-  <div class="container contact-box reveal">
+  <div class="container" data-enter>
     <p class="eyebrow">Seu próximo projeto</p>
     <h2>Vamos transformar sua necessidade em uma solução?</h2>
     <p>Conte o que você pretende criar ou melhorar. Conversamos sobre objetivo, escopo e caminhos possíveis antes de definir uma proposta.</p>
@@ -11,3 +11,11 @@ const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent('Olá,
     <p class="contact-footnote">Se nos conhecemos pelo 99Freelas, nossa conversa e contratação devem seguir as regras da plataforma.</p>
   </div>
 </section>
+
+<style>
+  .contact-section { padding: 7rem 0; text-align: center; }
+  h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 18ch; margin-inline: auto; }
+  p { max-width: 60ch; margin-inline: auto; }
+  .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 2rem 0; }
+  .contact-footnote { font-size: .84rem; }
+</style>

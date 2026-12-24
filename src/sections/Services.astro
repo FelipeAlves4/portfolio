@@ -1,29 +1,37 @@
 ---
-import { ArrowUpRight, Code2, Globe2, Workflow, Check } from 'lucide-astro';
+import { ArrowUpRight, Check } from 'lucide-astro';
+const paths = [
+  { title: 'Preciso de um site que represente meu negócio.', text: 'Sites institucionais, landing pages e catálogos com informações claras, navegação responsiva e um caminho simples para o contato.', items: ['Sites profissionais', 'Landing pages', 'Catálogos e páginas de serviços'], href: '#projeto-doria-cucina-italiana', link: 'Ver projetos de sites' },
+  { title: 'Preciso de um sistema que resolva algo de verdade.', text: 'Sistemas personalizados com login, regras de acesso, banco de dados, painéis e integrações conforme o fluxo do seu negócio.', items: ['Sistemas de gestão', 'Portais e dashboards', 'Integrações e automações'], href: '#projeto-psigestao', link: 'Ver projetos de sistemas' },
+];
 ---
-<section id="servicos" class="section solutions-section section-tint">
+<section id="servicos" class="section">
   <div class="container">
-    <div class="section-heading section-heading-left reveal">
+    <div class="section-heading" data-enter>
       <p class="eyebrow">Soluções para o seu negócio</p>
       <h2>Qual problema você precisa resolver?</h2>
       <p>Escolha o tipo de projeto mais próximo do que você procura. Cada solução começa com a necessidade do negócio, não com uma tecnologia pronta.</p>
     </div>
-    <div class="solution-paths">
-      <article class="solution-path solution-path-sites reveal">
-        <div class="solution-topline"><span class="solution-icon"><Globe2 size={25} /></span><span>Presença digital</span></div>
-        <h3>Preciso de um site que represente meu negócio.</h3>
-        <p>Sites institucionais, landing pages e catálogos com informações claras, navegação responsiva e um caminho simples para o contato.</p>
-        <ul><li><Check size={16} /> Sites profissionais</li><li><Check size={16} /> Landing pages</li><li><Check size={16} /> Catálogos e páginas de serviços</li></ul>
-        <a class="solution-link" href="#projetos-sites">Ver projetos de sites <ArrowUpRight size={18} /></a>
-      </article>
-      <article class="solution-path solution-path-systems reveal">
-        <div class="solution-topline"><span class="solution-icon"><Code2 size={25} /></span><span>Operação e processos</span></div>
-        <h3>Preciso de um sistema que resolva algo de verdade.</h3>
-        <p>Sistemas personalizados com login, regras de acesso, banco de dados, painéis e integrações conforme o fluxo do seu negócio.</p>
-        <ul><li><Check size={16} /> Sistemas de gestão</li><li><Check size={16} /> Portais e dashboards</li><li><Check size={16} /> Integrações e automações</li></ul>
-        <a class="solution-link" href="#projetos-sistemas">Ver projetos de sistemas <ArrowUpRight size={18} /></a>
-      </article>
+    <div class="paths">
+      {paths.map((path) => (
+        <article data-enter>
+          <h3>{path.title}</h3>
+          <p>{path.text}</p>
+          <ul>{path.items.map((item) => <li><Check size={16} aria-hidden="true" /> {item}</li>)}</ul>
+          <a class="text-link" href={path.href}>{path.link} <ArrowUpRight size={18} /></a>
+        </article>
+      ))}
     </div>
-    <p class="solutions-note"><Workflow size={18} /> Já tem um projeto em andamento? Também posso avaliar melhorias, novas funcionalidades e integrações.</p>
+    <p class="note">Já tem um projeto em andamento? Também posso avaliar melhorias, novas funcionalidades e integrações.</p>
   </div>
 </section>
+
+<style>
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  article { border-top: 2px solid var(--accent); padding-top: 1.5rem; }
+  h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  ul { list-style: none; padding: 0; margin: 1.2rem 0 1.5rem; }
+  li { display: flex; align-items: center; gap: .6rem; padding: .25rem 0; }
+  .note { margin-top: 3rem; }
+  @media (max-width: 720px) { .paths { grid-template-columns: 1fr; } }
+</style>

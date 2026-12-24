@@ -1,0 +1,32 @@
+---
+import { ArrowDownRight, MessageCircle } from 'lucide-astro';
+import HeroRing from './HeroRing.astro';
+const whatsapp = 'https://wa.me/5514996954298?text=' + encodeURIComponent('Olá, Felipe! Conheci seu portfólio e gostaria de conversar sobre um projeto.');
+---
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Desenvolvimento Full Stack · Marília / SP</p>
+      <h1 data-hero-title>Seu negócio precisa de mais do que um <em>site bonito.</em></h1>
+      <p class="hero-lead">Sites, sistemas web e automações sob medida, do planejamento à publicação.</p>
+      <div class="hero-actions">
+        <a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="hero-orcamento"><MessageCircle size={18} /> Conversar no WhatsApp</a>
+        <a class="text-link" href="#projetos">Ver os projetos <ArrowDownRight size={18} /></a>
+      </div>
+    </div>
+    <HeroRing />
+  </div>
+</section>
+
+<style>
+  .hero { min-height: 100svh; display: flex; align-items: center; padding: 7rem 0 4rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+  h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 750; margin-bottom: 1.4rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-lead { font-size: 1.15rem; max-width: 46ch; margin-bottom: 2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; }
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+</style>

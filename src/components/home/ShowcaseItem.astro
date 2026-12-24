@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, ExternalLink } from 'lucide-astro';
+import VerticePreview from '../VerticePreview.astro';
+import { projectImages } from '../../data/projectImages';
+import type { Project } from '../../data/projects';
+const { project } = Astro.props as { project: Project };
+---
+<article class="showcase-item" id={`projeto-${project.slug}`} data-showcase={project.slug} data-bg={project.theme!.bg} data-accent={project.theme!.accent}>
+  <div class="container showcase-grid">
+    <div class="showcase-copy" data-showcase-copy>
+      <p class="eyebrow">{project.category}</p>
+      <h3>{project.name}</h3>
+      <p class="showcase-summary">{project.shortDescription}</p>
+      <p>{project.solution}</p>
+      {project.status && <span class="status-label">{project.status}</span>}
+      <div class="showcase-actions">
+        <a class="button" href={`/projetos/${project.slug}`}>Ver case <ArrowUpRight size={18} /></a>
+        {project.website && <a class="text-link" href={project.website} target="_blank" rel="noopener noreferrer">Abrir projeto <ExternalLink size={16} /></a>}
+      </div>
+    </div>
+    <a class="showcase-screen" data-showcase-screen style={`view-transition-name:tela-${project.slug}`} href={`/projetos/${project.slug}`} aria-label={`Conhecer o case ${project.name}`}>
+      {project.slug === 'vertice'
+        ? <VerticePreview />
+        : <Image src={projectImages[project.slug]!} alt={`Captura da interface do projeto ${project.name}`} widths={[480, 800, 1200]} sizes="(min-width: 900px) 700px, 92vw" />}
+    </a>
+  </div>
+</article>
+
+<style>
+  .showcase-item { min-height: 100svh; display: flex; align-items: center; padding: 6rem 0 3rem; }
+  .showcase-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3.5rem; align-items: center; }
+  h3 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin-bottom: .8rem; }
+  .showcase-summary { color: var(--text); font-size: 1.15rem; }
+  .showcase-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-top: 1.8rem; }
+  .showcase-screen { display: block; aspect-ratio: 16 / 9.4; border-radius: .9rem; overflow: hidden; box-shadow: 0 40px 90px rgb(0 0 0 / .45); }
+  .showcase-screen > :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 900px) {
+    .showcase-item { min-height: 0; padding: 3rem 0; }
+    .showcase-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .showcase-screen { order: -1; }
+  }
+</style>

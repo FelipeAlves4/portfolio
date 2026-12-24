@@ -1,0 +1,14 @@
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #1A1B26; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #FC7A1E; }
+
+:root {
+  --bg: #1A1B26;
+  --accent: #FC7A1E;
+  --ink: #1A1B26;
+  --orange: #F24C00;
+  --text: #E7E7E7;
+  --muted: #BDBDC7;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

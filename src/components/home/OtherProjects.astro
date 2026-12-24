@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from 'lucide-astro';
+import { otherProjects } from '../../data/projects';
+import { projectImages } from '../../data/projectImages';
+---
+<section id="outros" class="section">
+  <div class="container">
+    <h2 data-enter>Outros trabalhos</h2>
+    <ul>
+      {otherProjects.map((project) => {
+        const image = projectImages[project.slug];
+        return (
+          <li data-other-project data-enter>
+            <a href={`/projetos/${project.slug}`}>
+              <span class="thumb" style={`view-transition-name:tela-${project.slug}`}>
+                {image
+                  ? <Image src={image} alt={`Captura do projeto ${project.name}`} widths={[240, 480]} sizes="240px" />
+                  : <span class="pending">Captura em preparação</span>}
+              </span>
+              <span class="name">{project.name}</span>
+              <span class="description">{project.shortDescription}</span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; }
+  li { border-top: 1px solid rgb(231 231 231 / .14); }
+  li:last-child { border-bottom: 1px solid rgb(231 231 231 / .14); }
+  a { position: relative; display: grid; grid-template-columns: 16rem 1fr auto; grid-template-areas: "name description arrow"; gap: 1.5rem; align-items: center; min-height: 92px; padding: 1rem 0; text-decoration: none; }
+  .name { grid-area: name; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; }
+  .description { grid-area: description; color: var(--muted); }
+  a > :global(svg) { grid-area: arrow; }
+  .thumb { width: 240px; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; background: #242635; }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .pending { display: grid; place-content: center; height: 100%; font-size: .8rem; color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .thumb { position: absolute; right: 3rem; top: 50%; z-index: 2; pointer-events: none; opacity: 0; transform: translateY(-50%) scale(.95); transition: opacity .2s ease, transform .2s var(--ease-out); box-shadow: 0 20px 50px rgb(0 0 0 / .5); }
+    a:hover .thumb, a:focus-visible .thumb { opacity: 1; transform: translateY(-50%) scale(1); }
+    a:hover .name { color: var(--accent); }
+  }
+  @media (hover: none), (pointer: coarse) {
+    a { grid-template-columns: 6rem 1fr auto; grid-template-areas: "thumb name arrow" "thumb description arrow"; gap: .2rem 1rem; }
+    .thumb { grid-area: thumb; width: 6rem; }
+    .description { font-size: .88rem; }
+  }
+  @media (max-width: 720px) and (hover: hover) {
+    a { grid-template-columns: 1fr auto; grid-template-areas: "name arrow" "description arrow"; gap: .2rem 1rem; }
+    .thumb { display: none; }
+  }
+</style>
