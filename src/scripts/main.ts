@@ -78,3 +78,7 @@ if (sectionMap.length > 0) {
   sectionMap.forEach(({ section }) => navObserver.observe(section));
   setActiveLink(sectionMap[0].link);
 }
+
+import { initMotion } from './motion';
+
+initMotion();
