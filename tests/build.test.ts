@@ -100,3 +100,10 @@ test('o título da abertura anima pelo CSS, sem o script escondê-lo depois de p
   assert.match(css, /@keyframes hero-title-rise/);
   assert.match(css, /prefers-reduced-motion:\s*no-preference\)\{[^}]*\[data-hero-title\][^{]*\{animation:/);
 });
+
+test('depoimento do cliente Rogério aparece com as palavras dele e link para o case', () => {
+  const section = page().match(/<section[^>]*id="avaliacao".*?<\/section>/s)![0];
+  assert.match(section, /O Felipe me ajudou muito, estava precisando de algo para demonstrar meus serviços e ele resolveu essa dor! Agradeço ao Felipe, nota 5, com certeza vou fazer mais projetos com ele!/);
+  assert.match(section, /href="\/projetos\/rogeiro-construtor"/);
+  assert.equal(section.match(/Cinco de cinco estrelas/g)!.length, 2);
+});
