@@ -8,7 +8,7 @@ const others = otherProjects;
 ---
 <section id="projetos" class="section projects-section">
   <div class="container">
-    <div class="section-heading section-heading-left reveal">
+    <div class="section-heading section-heading-left">
       <p class="eyebrow">Portfólio selecionado</p>
       <h2>Conheça o trabalho por trás das soluções.</h2>
       <p>Cada case explica a necessidade, a solução desenvolvida e o que é possível avaliar no projeto. Sem promessas de resultados que não foram medidos.</p>
@@ -22,7 +22,7 @@ const others = otherProjects;
       <div class="projects-grid">{featuredSites.map((project) => <FeaturedProject project={project} />)}</div>
     </div>
     <div class="other-projects">
-      <div class="subheading reveal"><p>Outros trabalhos</p><span></span></div>
+      <div class="subheading"><p>Outros trabalhos</p><span></span></div>
       <div class="other-projects-grid">{others.map((project) => <ProjectCard project={project} compact />)}</div>
     </div>
   </div>

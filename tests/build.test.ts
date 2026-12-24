@@ -15,3 +15,11 @@ test('imagens leves', () => {
     for (const file of files) assert.ok(statSync(`dist${file}`).size <= 250 * 1024, file);
   }
 });
+
+test('sem conteúdo escondido', () => {
+  assert.doesNotMatch(page(), /class="[^"]*\b(reveal|motion-reveal)\b/);
+});
+
+test('sem efeitos antigos', () => {
+  assert.doesNotMatch(page(), /site-noise|data-cursor-glow/);
+});

@@ -1,6 +1,8 @@
 ---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '../styles/tokens.css';
 import '../styles/global.css';
-import '../styles/animations.css';
 import { getImage } from 'astro:assets';
 import psigestao from '../assets/projects/psigestao.png';
 import Header from '../components/Header.astro';
@@ -35,8 +37,6 @@ const personSchema = { '@context': 'https://schema.org', '@type': 'Person', name
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
-    <div class="site-noise" aria-hidden="true"></div>
-    <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <Header />
     <main><slot /></main>
